@@ -2,7 +2,6 @@ import { AgentFace } from "@/components/agent-face";
 import { AgentStory } from "@/components/agent-story";
 import { DeveloperHelp } from "@/components/developer-help";
 import { Faq } from "@/components/faq";
-import { HowItWorks } from "@/components/how-it-works";
 import { Logo, LogoMark } from "@/components/logo";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { Trust } from "@/components/trust";
@@ -92,9 +91,6 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <div data-reveal="" className="mt-14 sm:mt-20">
-              <AgentStory />
-            </div>
           </div>
         </section>
 
@@ -140,12 +136,9 @@ export default function Home() {
           <div className={container}>
             <div data-reveal="" className="mx-auto max-w-2xl text-center">
               <h2 className={heading}>How it will work</h2>
-              <p className={cn(lead, "mt-5")}>
-                Four steps, whichever side you&apos;re on. We&apos;ll handle the deal in between.
-              </p>
             </div>
             <div data-reveal="" className="mt-10 sm:mt-12">
-              <HowItWorks />
+              <AgentStory />
             </div>
           </div>
         </section>

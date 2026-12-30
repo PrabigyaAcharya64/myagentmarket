@@ -145,6 +145,12 @@
 .demo[data-paused="true"] * {
   animation-play-state: paused;
 }
+/* The demo waits for JavaScript to start, so without it show the first scene. */
+@media (scripting: none) {
+  .demo * {
+    animation: none !important;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .demo-scene,
   .demo-in,
