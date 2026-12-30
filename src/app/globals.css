@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Brand colors: background, text, subtext, lines, accent. */
+:root {
+  --background: #fafaf8;
+  --foreground: #141414;
+  --muted-foreground: #6b6b6b;
+  --border: #e6e6e1;
+  --primary: #0f7b5f;
+
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary-foreground: #ffffff;
+  --secondary: #f1f1ed;
+  --secondary-foreground: var(--foreground);
+  --muted: #f1f1ed;
+  --accent: #f1f1ed;
+  --accent-foreground: var(--foreground);
+  --destructive: #b42318;
+  --input: var(--border);
+  --ring: var(--primary);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-pt-24 font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .hero-glow {
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--primary) 26%, transparent),
+      color-mix(in srgb, var(--primary) 9%, transparent) 55%,
+      transparent
+    );
+  }
+}
+
+/* Panels share one grid cell, so switching never makes the page jump.
+   Browsers without :has() simply show every panel. */
+@supports selector(:has(*)) {
+  .switcher-panels > * {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+  .switcher:has(label:nth-of-type(1) > :checked) > .switcher-panels > :nth-child(1),
+  .switcher:has(label:nth-of-type(2) > :checked) > .switcher-panels > :nth-child(2),
+  .switcher:has(label:nth-of-type(3) > :checked) > .switcher-panels > :nth-child(3) {
+    visibility: visible;
+  }
+}
+
+/* Agent demo. It plays by itself, and visitors who asked for less motion get
+   the same steps with fades instead of movement. Only opacity and transforms
+   change, so it stays smooth on slow phones. */
+.demo {
+  /* Lets the old scene clear before anything inside the new one moves. */
+  --lead: 330ms;
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.demo-timer {
+  opacity: 0;
+  animation: demo-timer 7000ms linear;
+}
+.demo-scene {
+  animation: demo-enter 600ms 150ms cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+.demo-leave {
+  animation: demo-leave 300ms ease-in-out both;
+}
+.demo-in {
+  animation: demo-in 700ms calc(var(--at, 0ms) + var(--lead)) var(--glide) both;
+}
+.demo-fade {
+  animation: demo-fade 450ms calc(var(--at, 0ms) + var(--lead)) ease-in-out both;
+}
+.demo-pop {
+  animation: demo-pop 450ms calc(var(--at, 0ms) + var(--lead)) var(--glide) both;
+}
+.demo-grow {
+  transform-origin: left;
+  animation: demo-grow 900ms calc(var(--at, 0ms) + var(--lead)) var(--glide) both;
+}
+.demo-type {
+  animation: demo-type 1000ms var(--lead) steps(28) both;
+}
+.demo-working {
+  opacity: 0;
+  animation: demo-working 1500ms calc(1400ms + var(--lead)) linear both;
+}
+.demo-dot {
+  animation: demo-dot 600ms calc(var(--at, 0ms) + var(--lead)) ease-in-out 3 both;
+}
+.demo[data-paused="true"] * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-scene,
+  .demo-in,
+  .demo-pop,
+  .demo-grow,
+  .demo-type {
+    animation-name: demo-fade;
+  }
+  .demo-leave {
+    animation-name: demo-fade-out;
+  }
+  .demo-dot {
+    animation: none;
+  }
+}
+@keyframes demo-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes demo-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes demo-leave {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes demo-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes demo-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes demo-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes demo-working {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+}
+@keyframes demo-dot {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes demo-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes demo-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes demo-timer {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Motion only runs for visitors who haven't asked for less of it. RevealOnScroll
+   hides sections that are still off screen, so nothing waits on JavaScript to show. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  [data-reveal] {
+    transition:
+      opacity 600ms ease-out var(--reveal-delay, 0ms),
+      translate 600ms ease-out var(--reveal-delay, 0ms);
+  }
+  [data-reveal="hidden"] {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
